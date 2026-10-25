@@ -22,6 +22,7 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: false,
     minify: "esbuild",
+    assetsInlineLimit: 200000, // 图标内联进单文件 ESM
     lib: {
       entry: "src/index.tsx",
       formats: ["es"],

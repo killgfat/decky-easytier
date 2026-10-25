@@ -1,12 +1,18 @@
 import React from "react";
 import { definePlugin, staticClasses } from "@decky/ui";
 import { App } from "./App";
+import iconUrl from "./assets/easytier-icon.png";
 
+// 图标来自 EasyTier 官方仓库（easytier-gui/src-tauri/icons/128x128.png）
 function DecketIcon() {
   return (
-    <svg width={22} height={22} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M4 7h11V4l5 4.5-5 4.5V10H4V7zm16 10H9v3l-5-4.5L9 11v3h11v3z" />
-    </svg>
+    <img
+      src={iconUrl}
+      width={22}
+      height={22}
+      alt=""
+      style={{ display: "block", borderRadius: 4 }}
+    />
   );
 }
 
