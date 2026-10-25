@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+plugin/node_modules/
+/node_modules
+plugin/dist/
+build/
+__pycache__/
+*.pyc
+npm-debug.log*
+
+# 交付物 zip 走 GitHub Release，不入库
+out/
+
+# 本地运行时文件
+*.log
+easytier-panic.log
+.DS_Store
+
+# 本地参考资料 / 内部脚本，不随仓库分发
+refs/
+launch.sh
+
+# 本地开发脚本（不上传）
+tools/
+
+# 本地协作说明，不上传
+AGENTS.md

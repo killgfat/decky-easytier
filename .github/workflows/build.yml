@@ -1,0 +1,67 @@
+name: build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+
+      - name: Build frontend
+        working-directory: plugin
+        run: npm ci && npm run build
+
+      - name: Stage plugin
+        run: |
+          rm -rf build && mkdir -p build/deck-easytier
+          cp -a plugin/plugin.json plugin/main.py plugin/py_modules plugin/dist \
+                plugin/package.json plugin/README.md build/deck-easytier/
+          find build -name '__pycache__' -type d -prune -exec rm -rf {} +
+          find build -name '*.pyc' -delete
+
+      - name: Fetch EasyTier v2.6.4
+        run: |
+          curl -fsSL -o /tmp/et.zip \
+            https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-linux-x86_64-v2.6.4.zip
+          unzip -q /tmp/et.zip -d /tmp/et
+          cd /tmp/et/easytier-linux-x86_64
+          echo "35b854e0c5853c02733870488c977200f6aa06d09c08d5dc7f9f9e150e7be8d5  easytier-core" | sha256sum -c -
+          echo "8da66644ec50dcf618fccf76780991f52dfbe2939797abc0efe0ef4d4c4d3383  easytier-cli" | sha256sum -c -
+
+      - name: Build zips
+        run: |
+          (cd build && zip -r -q -X ../decky-easytier.zip deck-easytier)
+          mkdir -p build/deck-easytier/bin
+          cp /tmp/et/easytier-linux-x86_64/easytier-core \
+             /tmp/et/easytier-linux-x86_64/easytier-cli build/deck-easytier/bin/
+          chmod 755 build/deck-easytier/bin/*
+          (cd build && zip -r -q -X ../decky-easytier-offline.zip deck-easytier)
+          ls -l decky-easytier*.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decky-easytier
+          path: decky-easytier*.zip
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            decky-easytier.zip decky-easytier-offline.zip \
+            --title "$GITHUB_REF_NAME" \
+            --notes "安装：Decky → Developer mode → Install Plugin from zip。离线包已内置 EasyTier v2.6.4。"

@@ -1,0 +1,19 @@
+{
+  "name": "Decky Easytier",
+  "author": "deck-easytier",
+  "flags": [
+    "_root"
+  ],
+  "api_version": 1,
+  "publish": {
+    "tags": [
+      "vpn",
+      "network",
+      "root",
+      "easytier"
+    ],
+    "description": "在 Steam Deck 的 QAM 里管理多个 EasyTier 网络：一键热切换、Peer 状态表、开机自启与看门狗。",
+    "image": "https://opengraph.githubassets.com/1/killgfat/decky-easytier"
+  },
+  "version": "0.1.0"
+}

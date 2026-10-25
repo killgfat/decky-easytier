@@ -1,0 +1,42 @@
+{
+  "name": "deck-easytier",
+  "version": "0.1.0",
+  "description": "Steam Deck 的 EasyTier 多网络管理 Decky 插件",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "dev": "vite build --watch",
+    "test": "echo \"no tests\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/killgfat/decky-easytier.git"
+  },
+  "keywords": [
+    "decky",
+    "steam-deck",
+    "easytier",
+    "vpn"
+  ],
+  "author": "deck-easytier",
+  "license": "BSD-3-Clause",
+  "devDependencies": {
+    "@decky/ui": "^4.11.0",
+    "@types/react": "19.1.1",
+    "@types/react-dom": "19.1.1",
+    "jsdom": "^30.1.3",
+    "playwright-core": "^1.64.1",
+    "rollup-plugin-external-globals": "^0.13.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.5"
+  },
+  "dependencies": {
+    "@decky/api": "^1.1.3"
+  },
+  "bugs": {
+    "url": "https://github.com/killgfat/decky-easytier/issues"
+  },
+  "homepage": "https://github.com/killgfat/decky-easytier#readme"
+}
