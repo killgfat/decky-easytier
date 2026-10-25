@@ -147,4 +147,4 @@ BSD-3-Clause（见仓库根目录 LICENSE）。
 
 本项目在实现上参考了 [DeckyClash](https://github.com/chenx-dust/DeckyClash)、
 [EasyTier](https://github.com/EasyTier/EasyTier) 与 [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader)；
-第三方组件许可证见仓库根目录 THIRD-PARTY-NOTICES.md。
+第三方组件许可证见仓库 docs/third-party-notices.md。
