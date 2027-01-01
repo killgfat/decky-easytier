@@ -153,7 +153,7 @@ export function StatusSection(props: Props) {
           <Field
             label={
               status.bin_state === "downloading"
-                ? "正在下载 EasyTier " + (status.bin_version || "v2.6.4")
+                ? "正在下载 EasyTier " + (status.bin_version || "v2.7.2")
                 : "缺少 EasyTier core"
             }
             description={status.bin_state === "error" ? status.bin_error : "可自动下载，或安装离线包"}
@@ -165,6 +165,32 @@ export function StatusSection(props: Props) {
               onClick={props.onInstallCore}
             >
               {status.bin_state === "error" ? "重试下载" : "下载 core"}
+            </DialogButton>
+          </Field>
+        </PanelSectionRow>
+      ) : null}
+
+      {status && status.bin_available && status.bin_update_available ? (
+        <PanelSectionRow>
+          <Field
+            label={
+              status.bin_state === "downloading"
+                ? "正在升级 EasyTier " + (status.bin_version || "v2.7.2")
+                : "EasyTier 可升级到 " + (status.bin_version || "v2.7.2")
+            }
+            description={
+              status.bin_state === "error"
+                ? status.bin_error
+                : "当前 " + (status.version || "未知") + "，重启后生效"
+            }
+            childrenLayout="below"
+          >
+            <DialogButton
+              style={{ width: "100%" }}
+              disabled={busy || status.bin_state === "downloading"}
+              onClick={props.onInstallCore}
+            >
+              {status.bin_state === "error" ? "重试升级" : "升级 core"}
             </DialogButton>
           </Field>
         </PanelSectionRow>

@@ -138,9 +138,18 @@ class Plugin:
             status["watchdog_enabled"] = self.store.watchdog_enabled()
             status["profiles_count"] = len(self.store.list_profiles())
             installer = self.installer.status() if self.installer else {}
+            target_version = installer.get("version", decket_bootstrap.ET_VERSION)
             status["bin_state"] = installer.get("state", "idle")
             status["bin_error"] = installer.get("error", "")
-            status["bin_version"] = installer.get("version", "v2.6.4")
+            status["bin_version"] = target_version
+            installed = str(status.get("version") or "")
+            custom_bin = bool(os.environ.get("DECKET_CORE_BIN"))
+            status["bin_update_available"] = bool(
+                not custom_bin
+                and status.get("bin_available")
+                and installed
+                and not installed.startswith(target_version.lstrip("v"))
+            )
             return _ok(status=status)
         except Exception as exc:  # noqa: BLE001
             decky.logger.error("decket: core_status 失败: %s", exc)

@@ -138,7 +138,7 @@ export function ProfileManagerModal(props: Props) {
         </ButtonItem>
 
         <div style={{ fontSize: 11, opacity: 0.6, marginTop: 12 }}>
-          EasyTier {props.status?.version || "v2.6.4"} · RPC{" "}
+          EasyTier {props.status?.version || "v2.7.2"} · RPC{" "}
           {props.status?.rpc_portal || "127.0.0.1:15890"}
         </div>
       </DialogBody>

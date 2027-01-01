@@ -23,7 +23,7 @@
 | 配置名称 | 只在本插件内显示 |
 | 网络名称 / 密码 | 对应 `network_name` / `network_secret`，密码留空表示不修改 |
 | 虚拟 IPv4 / DHCP | 不勾 DHCP 时必须填写，例如 `10.144.0.5`（默认 /24） |
-| Peer 服务器 | 初始节点，逐条添加，支持 `udp://` `tcp://` `wss://` |
+| Peer 服务器 | 初始节点，逐条添加，支持 `udp://` `tcp://` `wss://` `derp://` |
 | 高级设置 | 折叠区域，见 [configuration.md](configuration.md) |
 
 底部按钮：**取消** / **删除** / **保存**。

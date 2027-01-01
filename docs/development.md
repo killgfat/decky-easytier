@@ -29,7 +29,7 @@ cp -a plugin/plugin.json plugin/main.py plugin/py_modules plugin/dist \
 `.github/workflows/build.yml`：push tag `v*` 或手动触发时
 
 1. 构建前端
-2. 下载 EasyTier v2.6.4 并校验 SHA256
+2. 下载 EasyTier v2.7.2 并校验 SHA256
 3. 生成轻量包 `decky-easytier.zip` 和离线包 `decky-easytier-offline.zip`
 4. 上传 artifact；tag 时自动创建 Release 并挂上两个 zip
 

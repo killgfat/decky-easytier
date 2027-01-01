@@ -12,6 +12,8 @@ const FLAG_OPTIONS: { key: string; label: string; description?: string }[] = [
   { key: "no_tun", label: "不创建 TUN", description: "只做三层转发，不接管系统路由" },
   { key: "private_mode", label: "私有模式" },
   { key: "relay_all_peer_rpc", label: "转发所有 Peer RPC" },
+  { key: "prefer_peer_relay", label: "优先对等中转", description: "优先使用已有对等节点中转" },
+  { key: "enable_udp_fec", label: "UDP 前向纠错 (FEC)", description: "丢包链路补充修复包，两端都需支持" },
 ];
 
 const LIST_FIELDS: { key: string; label: string; placeholder: string; hint?: string }[] = [
@@ -227,7 +229,7 @@ export function ProfileEditorModal({
             ＋ 添加节点
           </ButtonItem>
           <div style={{ fontSize: 11, opacity: 0.65 }}>
-            支持 udp:// tcp:// wss://；只写 host:port 时按 tcp 处理。留空表示只做监听。
+            支持 udp:// tcp:// wss:// derp://；只写 host:port 时按 tcp 处理。留空表示只做监听。
           </div>
         </div>
 

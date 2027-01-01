@@ -4,7 +4,7 @@
 
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/Platform-SteamOS%20%7C%20Decky%20Loader-1a9fff)
-![EasyTier](https://img.shields.io/badge/EasyTier-v2.6.4-59bf40)
+![EasyTier](https://img.shields.io/badge/EasyTier-v2.7.2-59bf40)
 ![Decky API](https://img.shields.io/badge/Decky%20API-v1-8a2be2)
 
 把 [EasyTier](https://github.com/EasyTier/EasyTier) 的多网络配置搬进 Steam Deck 的快捷访问菜单（QAM）：
@@ -18,7 +18,7 @@
 | 热切换 | 运行中切换 profile 会先停旧实例再起新实例，同一时间只跑一个 core |
 | 节点列表 | hostname / 虚拟 IP / 延迟 / p2p·relay；每行可聚焦，按 **A** 复制该节点 IP |
 | 开机自启 / 看门狗 | 自启持久化；core 意外退出时自动拉起 |
-| 离线可用 | Release 附件内置 EasyTier v2.6.4；也可运行时自动下载（SHA256 校验、镜像回退） |
+| 离线可用 | Release 附件内置 EasyTier v2.7.2；也可运行时自动下载（SHA256 校验、镜像回退） |
 | 原生 UI | 全部使用 `@decky/ui` 组件，三级页面，手柄可完整导航 |
 
 ## 安装

@@ -101,16 +101,17 @@ def _slug(value: str, fallback: str = "decket") -> str:
     return slug[:40] or fallback
 
 
-# 官方 easytier v2.6.4 的字段清单（用于把 advanced 片段放到正确的位置）：
-# * 顶层来自 easytier/src/common/config.rs 的 struct Config
-# * [flags] 来自 easytier/src/proto/common.proto 的 message FlagsInConfig
+# 官方 easytier v2.7.2 的字段清单（用于把 advanced 片段放到正确的位置）：
+# * 顶层来自 easytier-core/src/config/toml.rs 的 struct Config
+# * [flags] 来自 easytier-proto/proto/common.proto 的 message Flags
 CONFIG_TOP_LEVEL_KEYS = {
     "netns", "hostname", "instance_name", "instance_id", "ipv4", "ipv6",
     "ipv6_public_addr_provider", "ipv6_public_addr_auto", "ipv6_public_addr_prefix",
     "dhcp", "network_identity", "listeners", "mapped_listeners", "exit_nodes",
     "peer", "proxy_network", "vpn_portal_config", "routes", "socks5_proxy",
     "port_forward", "secure_mode", "flags", "acl", "tcp_whitelist", "udp_whitelist",
-    "stun_servers", "stun_servers_v6", "credential_file", "source",
+    "stun_servers", "stun_servers_v6", "tcp_stun_servers", "credential_file", "source",
+    "dns", "dhcpv6", "managed_credentials",
 }
 FLAGS_IN_CONFIG_KEYS = {
     "default_protocol", "dev_name", "enable_encryption", "enable_ipv6", "mtu",
@@ -125,7 +126,8 @@ FLAGS_IN_CONFIG_KEYS = {
     "encryption_algorithm", "disable_sym_hole_punching", "tld_dns_zone",
     "p2p_only", "disable_tcp_hole_punching", "lazy_p2p", "need_p2p",
     "instance_recv_bps_limit", "disable_upnp", "disable_relay_data",
-    "enable_udp_broadcast_relay",
+    "enable_udp_broadcast_relay", "socket_mark", "prefer_peer_relay",
+    "enable_udp_fec", "enable_udp_fec_kcp", "enable_udp_fec_quic",
 }
 
 OPTION_LIST_FIELDS = {
@@ -148,6 +150,10 @@ OPTION_FLAG_BOOL_KEYS = (
     "enable_kcp_proxy",
     "enable_quic_proxy",
     "enable_udp_broadcast_relay",
+    "prefer_peer_relay",
+    "enable_udp_fec",
+    "enable_udp_fec_kcp",
+    "enable_udp_fec_quic",
 )
 OPTION_FLAG_INT_KEYS = ("instance_recv_bps_limit", "multi_thread_count")
 OPTION_FLAG_STR_KEYS = ("dev_name",)
@@ -368,12 +374,12 @@ class ProfileStore:
 
     # ------------------------------------------------------------------ 渲染
     def render_toml(self, meta: dict, secret: str) -> str:
-        """渲染 easytier v2.6.4 可接受的 toml。
+        """渲染 easytier v2.7.2 可接受的 toml。
 
         字段位置严格对齐官方源码：
-        * 顶层 Config（common/config.rs）：instance_name / hostname / dhcp / ipv4 /
+        * 顶层 Config（config/toml.rs）：instance_name / hostname / dhcp / ipv4 /
           network_identity / [[peer]] / socks5_proxy / [flags]
-        * [flags] 是 proto 的 FlagsInConfig（common.proto），socks5 不是 flags 字段；
+        * [flags] 是 proto 的 Flags（common.proto），socks5 不是 flags 字段；
         * advanced 片段按官方字段清单自动归位：顶层字段放顶层，flags 键并入 [flags]，
           含表头的片段原样追加。
         """
@@ -414,7 +420,7 @@ class ProfileStore:
         lines = [
             "# deck-easytier 生成的 profile 配置（可手工编辑，保存时会被插件重写）",
             "# 注意：本文件包含 network_secret，请勿分享；插件只会在需要时读取。",
-            "# 字段对齐 easytier v2.6.4：顶层为 Config，[flags] 内为 FlagsInConfig。",
+            "# 字段对齐 easytier v2.7.2：顶层为 Config，[flags] 内为 Flags。",
         ]
         if "instance_name" not in adv_top_keys:
             lines.append("instance_name = %s" % util.toml_str(network_name))
@@ -542,7 +548,7 @@ class ProfileStore:
                 lines.append("[flags]")
                 if unknown:
                     lines.append(
-                        "# 注意：以下键不在 easytier v2.6.4 的 FlagsInConfig 里，可能被忽略：%s"
+                        "# 注意：以下键不在 easytier v2.7.2 的 Flags 里，保存会被官方 parser 拒绝：%s"
                         % ", ".join(unknown)
                     )
                 lines.extend(line for _key, line in wanted)

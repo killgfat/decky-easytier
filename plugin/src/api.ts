@@ -54,6 +54,7 @@ export interface CoreStatus {
   bin_state: "idle" | "downloading" | "done" | "error";
   bin_error: string;
   bin_version: string;
+  bin_update_available: boolean;
 }
 
 export interface Peer {

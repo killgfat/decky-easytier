@@ -3,7 +3,7 @@
 ## 方式一：离线包（推荐）
 
 从 [Releases](https://github.com/killgfat/decky-easytier/releases) 下载 `decky-easytier-offline.zip`，
-它已经内置 `easytier-core` / `easytier-cli`（v2.6.4），安装后无需联网下载。
+它已经内置 `easytier-core` / `easytier-cli`（v2.7.2），安装后无需联网下载。
 
 1. Decky Loader → 设置 → 打开 **Developer mode**
 2. **Install Plugin from zip** → 选择 `decky-easytier-offline.zip`
@@ -11,7 +11,7 @@
 
 ## 方式二：轻量包 + 运行时下载
 
-安装不含二进制的 zip 后，插件首次启动会检测二进制；缺失时自动从官方 Release 下载 v2.6.4
+安装不含二进制的 zip 后，插件首次启动会检测二进制；缺失时自动从官方 Release 下载 v2.7.2
 （SHA256 校验、多个镜像回退，失败可在面板里重试）。
 
 > 二进制会写到 `$DECKY_PLUGIN_RUNTIME_DIR/bin/`（`~/homebrew/data/decky-easytier/bin`），
@@ -22,6 +22,9 @@
 ## 升级
 
 直接用新 zip 覆盖安装即可。用户数据（配置、密钥、日志）不会丢。
+
+从旧版本升级后，如果 `bin/` 里仍是 EasyTier v2.6.x，主面板会提示「EasyTier 可升级到 v2.7.2」，
+点「升级 core」即可（下载校验新二进制，下次启动生效）；也可以直接覆盖安装离线包。
 
 ## 卸载
 
