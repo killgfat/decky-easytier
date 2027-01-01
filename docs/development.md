@@ -19,6 +19,9 @@ cd ..
 rm -rf build && mkdir -p build/deck-easytier
 cp -a plugin/plugin.json plugin/main.py plugin/py_modules plugin/dist \
       plugin/package.json plugin/README.md build/deck-easytier/
+cp -a LICENSE build/deck-easytier/
+mkdir -p build/deck-easytier/docs
+cp -a docs/third-party-notices.md docs/licenses build/deck-easytier/docs/
 (cd build && zip -r ../decky-easytier.zip deck-easytier)
 ```
 

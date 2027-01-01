@@ -4,7 +4,7 @@
 一个「家里管理网」、若干「游戏大厅临时网」，下拉一选即热切换，还能看到 peer 的 p2p / relay 状态。
 
 - 插件版本：0.1.3
-- 内置/配套 EasyTier：**v2.7.2**（钉死版本，二进制由 install.sh 放到 `bin/`）
+- 内置/配套 EasyTier：**v2.7.2**（钉死版本；离线包内置，或在运行时自动下载到 `~/homebrew/data/decky-easytier/bin/`）
 - 权限：Decky 的 `plugin_loader.service` 以 root 运行，插件直接拉起 `easytier-core` 建 TUN，无需 sudo/polkit。
 
 ## 功能
@@ -21,25 +21,19 @@
 
 ## 安装
 
-### 方式一：Decky 直接安装（推荐）
+### 方式一：离线包（推荐）
 
-从 Release 下载 `decky-easytier.zip` → Decky → 设置（Developer 模式）→ **Install Plugin from zip**。
-插件首次启动会自动从官方 Release 下载 EasyTier v2.7.2 到 `bin/`（SHA256 校验），
-失败时面板会提示并可「重试下载」；也可设置 `core_download_mirror` / `ET_DOWNLOAD_MIRROR` 走镜像。
+从 [Releases](https://github.com/killgfat/decky-easytier/releases) 下载 `decky-easytier-offline.zip`
+（已内置 EasyTier v2.7.2 的 `easytier-core` / `easytier-cli`）→ Decky → 设置（Developer 模式）→
+**Install Plugin from zip**。
 
-### 方式二：install.sh（离线 / 自带二进制）
+### 方式二：轻量包 + 运行时下载
 
-```bash
-# 把 decky-easytier.zip 和 install.sh 放到同一目录
-chmod +x install.sh
-./install.sh
-```
+下载 `decky-easytier.zip` 并用同样方式安装。插件首次启动会检测二进制；缺失时自动从官方 Release
+下载 EasyTier v2.7.2 到运行时目录 `~/homebrew/data/decky-easytier/bin/`（`$DECKY_PLUGIN_RUNTIME_DIR/bin`，
+SHA256 校验），失败时面板会提示并可「重试下载」；也可设置 `core_download_mirror` / `ET_DOWNLOAD_MIRROR` 走镜像。
 
-脚本会：下载 EasyTier v2.7.2 的 `easytier-core` / `easytier-cli` 到插件 `bin/` → 解压插件到
-`/home/deck/homebrew/plugins/deck-easytier/` → `chown -R deck:deck` → 重启 `plugin_loader.service`。
-
-重装是幂等的（先清空旧插件目录，旧 `bin/` 会备份复用）。已经自己放好二进制的可以用
-`./install.sh --skip-binary`。卸载：`./install.sh uninstall [--purge]`。
+如需手动放置二进制，把 `easytier-core` / `easytier-cli` 放进上述目录并 `chmod +x` 即可。
 
 ## 面板结构（对齐 EasyTier 官方 GUI）
 
@@ -118,7 +112,7 @@ chmod +x install.sh
 
 | 现象 | 处理 |
 | --- | --- |
-| 状态区提示「未找到 core 二进制」 | 重跑 install.sh（不要加 `--skip-binary`），确认 `bin/easytier-core` 存在且可执行 |
+| 状态区提示「未找到 core 二进制」 | 在面板里重试下载 core，或把 `easytier-core` / `easytier-cli` 放到 `~/homebrew/data/decky-easytier/bin/` 并确认可执行 |
 | 启动后 IP 一直「获取中…」 | 看面板里的日志；常见是网络名/密钥不对，或对等节点地址不可达 |
 | peer 全是 relay（黄色） | 双方 NAT 打不通，可换有公网的对等节点，或接受 relay |
 | 面板没出现 | 确认 Decky Loader 版本较新（`@decky/api` API v1），并重启 `plugin_loader.service` |
@@ -127,7 +121,7 @@ chmod +x install.sh
 
 ```bash
 cd plugin
-npm install --registry=https://registry.npmmirror.com
+npm ci
 npm run build     # 产出 dist/index.js
 ```
 

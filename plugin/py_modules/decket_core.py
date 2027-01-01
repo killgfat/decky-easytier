@@ -105,7 +105,7 @@ class CoreController:
 
         if not self.bin_available():
             raise RuntimeError(
-                "未找到 easytier-core，请先运行 install.sh 或把二进制放到 %s" % self.core_bin
+                "未找到 easytier-core，请在面板中重试下载，或把二进制放到 %s" % self.core_bin
             )
 
         # 渲染副本：编辑源文件不影响运行实例

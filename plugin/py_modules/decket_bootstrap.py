@@ -1,8 +1,8 @@
 """deck-easytier: 首次安装后自动补齐 EasyTier 二进制。
 
 Decky 的「Install Plugin from zip」只会解压插件本体，不带 easytier-core / easytier-cli。
-本模块在插件启动时检测 bin/，缺失就从官方 Release 下载 v2.7.2 并校验 SHA256 后写入，
-用户无需再手动跑 install.sh。
+本模块在插件启动时检测二进制目录，缺失就从官方 Release 下载 v2.7.2 并校验 SHA256 后写入，
+用户无需手动放置二进制。
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ DEFAULT_MIRRORS = (
     "https://mirror.ghproxy.com/",
 )
 
-# 与 refs/easytier-2.7.2-linux-x86_64.zip 中官方二进制一致
+# 与 EasyTier v2.7.2 官方 Release 二进制一致
 EXPECTED_SHA256 = {
     "easytier-core": "f49cfa5474989eddae1bff258846437fc9cee2b5d0ea5dbe0343e63c36aa9366",
     "easytier-cli": "04c8b19a8c3058b09d6abbf2b4fdc08f8b17ad75e2b8b256a4e8d9df7bbee6b6",
